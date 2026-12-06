@@ -9,7 +9,7 @@ jobs:
   test:
     timeout-minutes: 60
     runs-on: ubuntu-latest
-    environment: user_Credentials
+  
     env:
       BASE_URL: ${{ vars.BASE_URL }}
       USER_NAME: ${{ secrets.USER_NAME }}
