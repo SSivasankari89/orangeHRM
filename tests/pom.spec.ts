@@ -6,16 +6,17 @@ import {customtest} from '../util/test-base.js';
 
 customtest('validation1@reg',async({page, testDataForLogin})=>
 {
-    const username = process.env.LOGIN_USERNAME;
-    const password = process.env.LOGIN_PASSWORD;
-    expect(username, 'Set LOGIN_USERNAME in the environment or GitHub Actions secrets.').toBeTruthy();
-    expect(password, 'Set LOGIN_PASSWORD in the environment or GitHub Actions secrets.').toBeTruthy();
+    const username = process.env.USER_NAME;
+    const password = process.env.PASSWORD;
+    if (!username || !password) {
+        throw new Error('Set USER_NAME and PASSWORD in GitHub Actions secrets or the local environment.');
+    }
 
     const login=new loginPage(page);
     await login.gotoLoginPage();
     await login.validLogin(username, password);
     await page.waitForTimeout(3000);
-    await login.afterLogin();
+    await login.afterLogin(username);
     await page.waitForTimeout(3000);
 
     const home=new homePage(page);
