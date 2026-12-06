@@ -1,4 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
+import 'dotenv/config';
+
 
 /**
  * Read environment variables from file.
@@ -29,7 +31,8 @@ export default defineConfig({
     // baseURL: 'http://localhost:3000',
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    //baseURL: process.env.BASE_URL,
+    baseURL: process.env.BASE_URL,
+    
     trace: 'on-first-retry',
     headless: process.env.CI ? true : false,
     screenshot: 'only-on-failure'

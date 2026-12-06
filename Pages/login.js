@@ -17,7 +17,7 @@
 
         async gotoLoginPage(){
 
-            await this.page.goto("/");
+            await this.page.goto("https://demoblaze.com/index.html");
         }
 
         async validLogin(username,password)
@@ -30,8 +30,8 @@
 
         }
 
-        async afterLogin()
+        async afterLogin(username)
         {
-            await expect(this.welcomeUser).toHaveText("Welcome siva_1");
+            await expect(this.welcomeUser).toHaveText(`Welcome ${username}`);
         }
     }
