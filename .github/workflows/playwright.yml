@@ -32,20 +32,6 @@ jobs:
       - name: Install Playwright browsers
         run: npx playwright install --with-deps
 
-      - name: Verify required secrets are available
-        run: |
-          if [ -z "$USER_NAME" ]; then
-            echo "USER_NAME is missing"
-            exit 1
-          fi
-
-          if [ -z "$PASSWORD" ]; then
-            echo "PASSWORD is missing"
-            exit 1
-          fi
-
-          echo "USER_NAME and PASSWORD are available"
-
       - name: Run Playwright tests
         run: npx playwright test
 

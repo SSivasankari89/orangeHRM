@@ -1,15 +1,16 @@
 import { test as base } from "@playwright/test";
 
-/*exports.customtest=base.test.extend(
+exports.customtest=base.test.extend(
 {
+ // baseURL: process.env.BASE_URL, 
  testDataForLogin:
     {
-        username : "siva_1",
-        password : "pass1"
+        username : process.env.USERNAME,
+        password : process.env.PASSWORD
     }
 
 }
-)*/
+)
 
 exports.customtest = base.extend({
   testDataForLogin: async ({}, use) => {
