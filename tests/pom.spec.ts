@@ -7,14 +7,11 @@ import {customtest} from '../util/test-base.js';
 customtest('validation1@reg',async({page, testDataForLogin})=>
 {
 
-       const login=new loginPage(page);
+    const login=new loginPage(page);
     await login.gotoLoginPage();
     const username = process.env.USER_NAME;
     const password = process.env.PASSWORD;
-    if (!username || !password) {
-        throw new Error('Set USER_NAME and PASSWORD in GitHub Actions secrets or the local environment.');
-    }
-
+  
  
     await login.validLogin(username, password);
     await page.waitForTimeout(3000);
